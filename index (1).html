@@ -1,0 +1,181 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>body{margin:0}</style>
+<title>კესოს ბაღი</title>
+<meta name="claude:search" content="ილუსტრირებული ქართული საიტი-წერილი კესოსთვის. ღამის ბაღი ჩიტებითა და წითელი ყვავილებით, რამდენიმე გვერდი, ყვავილები შეხებით იშლება.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600&family=Noto+Serif+Georgian:wght@600;800&display=swap">
+<style>
+/* layout: full scene on top, letter below; one view at a time */
+:root{color-scheme:dark;--night:#10103a;--ink:#07071c;--red:#e8262e;--blue:#2b39c9;--gold:#f6b73c;--teal:#1f9c8a;--cream:#fdeeda;
+--display:"Noto Serif Georgian",serif;--body:"Noto Sans Georgian",sans-serif}
+body{background:var(--night);color:var(--cream);font:16px/1.85 var(--body)}
+.scene{display:block;width:100%;height:clamp(260px,52vh,520px);background:var(--ink)}
+main{max-width:620px;margin:0 auto;padding-block:28px 40px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));text-align:center}
+h1{font:800 clamp(30px,8vw,52px)/1.25 var(--display);margin:0 0 14px;text-wrap:balance}
+p{margin:0 0 16px}
+.fill{border:1.5px dashed var(--gold);border-radius:14px;padding:12px 16px;color:var(--gold);text-align:left}
+button{font:600 15px var(--body);color:var(--cream);background:var(--red);border:0;border-radius:999px;padding:12px 26px;cursor:pointer}
+button.ghost{background:transparent;border:1.5px solid var(--blue)}
+button:focus-visible,.bloom:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.blooms{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:18px 0}
+.bloom{background:none;padding:0;width:92px;height:92px;border-radius:50%}
+.bloom svg{width:100%;height:100%;transition:transform .6s}
+.bloom[aria-pressed=true] svg{transform:rotate(60deg) scale(1.18)}
+.nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--blue)}.dots i.on{background:var(--gold)}
+.fly{animation:fly 4s ease-in-out infinite alternate}@keyframes fly{to{transform:translateY(-10px)}}
+.glow{animation:glow 3s ease-in-out infinite alternate}@keyframes glow{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.hearts span{position:absolute;top:-40px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){.hearts{display:none}}
+#sound{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 12px);z-index:6;width:46px;height:46px;padding:0;font-size:20px;background:#07071ccc;border:1.5px solid var(--gold)}
+button{touch-action:manipulation}
+</style>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<button id="sound" aria-label="მუსიკის გამორთვა" aria-pressed="true">🔊</button>
+<audio id="song" loop preload="auto" autoplay><source src="song.mp3" type="audio/mpeg"><source src="Mellow%20-%20Eternal%20Love%20And%20Youth%20%5BLyrics%5D.mp3" type="audio/mpeg"></audio>
+<svg class="scene" id="scene" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ღამის ბაღი ორი ჩიტით"></svg>
+<main><div id="content" aria-live="polite"></div><div class="dots" id="dots"></div></main>
+<script>
+// ===== ტექსტები =====
+const pages=[
+ {
+  "id": "gate",
+  "title": "კესო,",
+  "text": ["ამით ვეცდები შედარებით გასაგებად აგიხსნა.","ბოდიში, ხელით უფრო გაურკვევლად ვწერ, ვიდრე ვლაპარაკობ :)"],
+  "next": "წაიკითხე",
+  "pal": [
+   "#e8262e",
+   "#07071c",
+   "#f6b73c"
+  ]
+ },
+ {
+  "id": "world",
+  "title": "ახალი სამყარო",
+  "text": [
+   "შეეხე ყვავილს."
+  ],
+  "blooms": [
+   "როცა მითხარი, „გრძნობა, რომელსაც სიყვარული ჰქვია, ჩემთანაც მოდისო“, მთელი სამყარო ახლიდან შეიქმნა ჩემთვის."
+  ],
+  "pal": [
+   "#1f9c8a",
+   "#0c3a46",
+   "#fdeeda"
+  ]
+ },
+ {
+  "id": "hear",
+  "title": "მესმის",
+  "text": [
+   "მესმის, როგორ და რამდენად დაიღალე. მესმის, რომ ეს ყველაფერი ამ დროის განმავლობაში ვერ თქვი.",
+   "მესმის, რატომ შეიძლება არ გინდოდეს ისევ იმავე ადგილას დაბრუნება. ყველაფერმა დაგღალა: ჩვენმა ჩხუბმა, გაურკვევლობამ, ლოდინმა.",
+   "შენ გინდოდა, რომ ცვლილებები დაგენახა ჩვენს ურთიერთობაში და არ ყოფილიყო ერთფეროვანი, დამღლელი, ჩხუბებით სავსე და, რაც მთავარია, დისტანციური.",
+   "ჩვენი დაშორების მიზეზიც ხომ ეგ იყო, რომ სამი დღე სულ ვჩხუბობდით."
+  ],
+  "pal": [
+   "#2b39c9",
+   "#07071c",
+   "#e8262e"
+  ]
+ },
+ {
+  "id": "regret",
+  "title": "რაც გავიაზრე",
+  "text": [
+   "ძალიან ბევრი ვიფიქრე ამ უშენოდ გატარებულ, ძლივს გათენებულ სამ დღეში და მივხვდი ყველა დაშვებულ შეცდომას.",
+   "მივხვდი, სად გჭირდებოდა ჩემი სწორი რეაქცია, მე კი საპირისპიროს ვაკეთებდი. ბევრი რამ გამომეპარა, მაშინ ვერ ვხვდებოდი ჩემს უზომოდ დიდ შეცდომებს.",
+   "ძალიან ვნანობ. ვნანობ, რომ ამის გასააზრებლად დაშორება გახდა საჭირო."
+  ],
+  "pal": [
+   "#7a1630",
+   "#07071c",
+   "#f6b73c"
+  ]
+ },
+ {
+  "id": "change",
+  "title": "რასაც ვცვლი",
+  "text": [
+   "პირობას ვდებ, აღარასდროს შეგექმნება ჩემთან იგივე პრობლემები და ყოველდღე ვიფიქრებ, როგორ გაგაბედნიერო.",
+   "ყველაფერში ვეცდები, ბოლომდე გაგიგო. არ შეგეწინააღმდეგები, არ გაგაწყვეტინებ. პრინციპებზე, ხასიათსა და ემოციებზე წინ შენ და ჩვენს ურთიერთობას ვაყენებ.",
+   "მეორე და უფრო მნიშვნელოვანი დისტანციაა, რაზეც ძალიან ვბრაზდები, რა თქმა უნდა ისევ ჩემს თავზე. ამ სამ დღეში ბევრი რამ გავაკეთე, შევცვალე, გავიგე, განვაახლე და მართლა მინიმუმამდე დავიყვანე: 100-დან ჯერ 60-ზე, შემდეგ 20-ზე და ბოლოს 5%-მდე ჩამოვედი."
+  ],
+  "pal": [
+   "#2f86c4",
+   "#123a6b",
+   "#f6b73c"
+  ]
+ },
+ {
+  "id": "end",
+  "title": "თუ შეგიძლია",
+  "text": [
+   "მხოლოდ ამის შემდეგ გავბედე, მეთხოვა: იქნებ ეს რამდენიმე დღე ერთად გავატაროთ. რა თქმა უნდა, თუ შეგიძლია.",
+   "არ გპირდები, რომ შეცდომას არ დავუშვებ. უშეცდომო ადამიანი არ დაბადებულა და არც მე ვარ ანგელოზი. მაგრამ თუ ჩვენი განახლებული თავი არ ვცადეთ, რაღა საჭირო იყო გააზრება და დრო?",
+   "გთხოვ, თავხედობაში არ ჩამითვალო, მხოლოდ ეს იმედიღა დამრჩა. ვერასდროს მიხვდები, როგორ ძალიან მჭირდები, კესო."
+  ],
+  "pal": [
+   "#e8603c",
+   "#2b1550",
+   "#fdeeda"
+  ]
+ },
+ {"id":"thanks","title":"მადლობა","text":["რომელი არჩევანიც არ უნდა გააკეთო, იცოდე, რომ მიყვარხარ და მეამაყები."],"pal":["#c2185b","#1c0a33","#ffd1dc"]}
+];
+// ===== ილუსტრაციები =====
+let s=7;const r=(a,b)=>(s=(s*16807)%2147483647,a+(b-a)*s/2147483647);
+const flower=(x,y,k,c="#e8262e")=>{let o=`<g transform="translate(${x} ${y}) scale(${k})">`;for(let i=0;i<22;i++){const a=i/22*6.283,l=13+(i%3)*4;o+=`<path d="M0 0Q${Math.cos(a+.3)*l*.6} ${Math.sin(a+.3)*l*.6} ${Math.cos(a)*l} ${Math.sin(a)*l}" stroke="${c}" stroke-width="1.6" fill="none"/><circle cx="${Math.cos(a)*l}" cy="${Math.sin(a)*l}" r="1.6" fill="#f6b73c"/>`}return o+`<circle r="5" fill="${c}"/></g>`};
+const leaf=(x,y,a,l,c)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0Q${l*.5} ${-l*.34} ${l} 0Q${l*.5} ${l*.34} 0 0Z" fill="${c}"/><path transform="translate(${x} ${y}) rotate(${a})" d="M0 0H${l*.85}" stroke="#07071c" stroke-opacity=".45" fill="none"/>`;
+const bird=(x,y,k,flip,body,wing)=>`<g transform="translate(${x} ${y}) scale(${flip*k} ${k})"><path d="M-18 2L-46 16L-40 3L-48 -4Z" fill="${wing}"/><ellipse rx="24" ry="17" fill="${body}"/><path d="M-4 5Q8 19 21 3Q12 16 -4 15Z" fill="#fdeeda"/><circle cx="17" cy="-13" r="12" fill="${body}"/><path d="M27 -16L42 -12L27 -8Z" fill="#f6b73c"/><circle cx="21" cy="-15" r="2.6" fill="#07071c"/><circle cx="22" cy="-16" r=".9" fill="#fff"/><path d="M-16 -4Q0 -14 12 2Q-4 14 -22 6Z" fill="${wing}"/><path d="M-3 16v9M8 15v10" stroke="#f6b73c" stroke-width="2"/></g>`;
+function draw(n){
+ const [sky,far,moon]=pages[n].pal;s=11+n*97;let o=`<rect width="400" height="420" fill="${sky}"/>`;
+ for(let i=0;i<60;i++)o+=`<circle cx="${r(0,400)}" cy="${r(0,230)}" r="${r(.5,1.8)}" fill="#fdeeda" opacity="${r(.3,.9)}"/>`;
+ o+=`<circle cx="200" cy="150" r="82" fill="${moon}"/><circle cx="200" cy="150" r="96" fill="none" stroke="${moon}" stroke-opacity=".35" stroke-width="2"/>`;
+ o+=`<path d="M0 300Q70 215 150 280Q240 200 400 285V420H0Z" fill="${far}"/>`;
+ if(n==1||n==4){o+=`<path d="M178 250Q188 330 150 420H250Q212 330 222 250Z" fill="#35c4d6"/>`;for(let i=0;i<14;i++)o+=`<path d="M${r(180,215)} ${r(260,390)}q8 5 16 0" stroke="#fdeeda" fill="none" opacity=".7"/>`}
+ if(n==2)for(let i=0;i<70;i++)o+=`<path d="M${r(0,400)} ${r(0,280)}l-3 12" stroke="#9fb4ff" stroke-width="1.2" opacity=".6"/>`;
+ if(n==5)for(let i=0;i<24;i++){const a=i/24*6.283;o+=`<path d="M${200+Math.cos(a)*106} ${150+Math.sin(a)*106}L${200+Math.cos(a)*150} ${150+Math.sin(a)*150}" stroke="#f6b73c" stroke-width="3" stroke-linecap="round"/>`}
+ // ხეები
+ for(const side of[0,1]){const d=side?-1:1,x=side?400:0;
+  o+=`<path d="M${x} 420Q${x+d*38} 250 ${x+d*18} 0H${x}ZM${x+d*20} 190Q${x+d*70} 130 ${x+d*130} 105Q${x+d*70} 118 ${x+d*18} 160Z" fill="#07071c"/>`;
+  for(let i=0;i<34;i++)o+=leaf(x+d*r(0,95),r(5,130),r(0,360),r(18,34),["#1f9c8a","#14665f","#2f7d4f"][i%3]);
+  for(let i=0;i<7;i++)o+=flower(x+d*r(14,120),r(30,140),r(.6,1.15))}
+ // ტოტი და ორი ჩიტი
+ const gap=[96,80,104,82,56,34,23][n];
+ o+=`<path d="M40 292Q200 320 360 286" stroke="#07071c" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+ o+=`<g class="fly">${bird(200-gap,274,1,1,"#2b39c9","#141a6e")}</g>`+bird(200+gap,274,1,-1,"#e8262e","#8e0f22");
+ if(n>=5)o+=flower(200,222,1.1);
+ for(let i=0;i<46;i++){const x=i*9+r(-6,6);o+=leaf(x,425,-90+r(-45,45),r(35,95),["#14665f","#0b2f35","#1f9c8a"][i%3])}
+ for(let i=0;i<9;i++)o+=flower(i*48+r(-10,10),r(370,405),r(.8,1.3),i%2?"#e8262e":"#ff7a45");
+ for(let i=0;i<16;i++)o+=`<circle class="glow" style="animation-delay:${r(0,3)}s" cx="${r(30,370)}" cy="${r(120,370)}" r="2" fill="#ffe58a"/>`;
+ document.getElementById("scene").innerHTML=o;
+}
+function show(n){
+ const p=pages[n],c=document.getElementById("content");draw(n);
+ c.innerHTML=`<h1>${p.title}</h1>`+p.text.map(t=>`<p>${t}</p>`).join("")+(p.fill?`<p class="fill">${p.fill}</p>`:"")+
+ (p.blooms?`<div class="blooms">${p.blooms.map((_,i)=>`<button class="bloom" aria-pressed="false" aria-label="ყვავილი ${i+1}" data-i="${i}"><svg viewBox="-24 -24 48 48">${flower(0,0,1.1,["#e8262e","#ff7a45","#ff4f81"][i%3])}</svg></button>`).join("")}</div><p class="fill" id="note" hidden></p>`:"")+
+ `<div class="nav">${n?'<button class="ghost" id="back">უკან</button>':""}${n<pages.length-1?`<button id="next">${p.next||"შემდეგ"}</button>`:""}</div>`;
+ c.querySelectorAll(".bloom").forEach(b=>b.onclick=()=>{c.querySelectorAll(".bloom").forEach(x=>x.setAttribute("aria-pressed",x===b));const m=c.querySelector("#note");m.hidden=false;m.textContent=p.blooms[b.dataset.i]});
+ const go=i=>{location.hash=pages[i].id};
+ const nx=c.querySelector("#next"),bk=c.querySelector("#back");if(nx)nx.onclick=()=>go(n+1);if(bk)bk.onclick=()=>go(n-1);
+ document.getElementById("dots").innerHTML=pages.map((_,i)=>`<i class="${i==n?"on":""}"></i>`).join("");
+}
+function rain(last){let o="";for(let i=0,m=last?55:9;i<m;i++){const d=(last?4:9)+Math.random()*5;o+=`<span style="left:${Math.random()*96}%;font-size:${12+Math.random()*(last?22:8)}px;color:${["#e8262e","#ff4f81","#ffb3c7"][i%3]};opacity:${last?.95:.6};animation-duration:${d}s;animation-delay:-${Math.random()*d}s">♥</span>`}document.getElementById("hearts").innerHTML=o}
+const song=document.getElementById("song");
+// მუსიკა იწყება გახსნისთანავე; თუ ბრაუზერი არ უშვებს, პირველივე შეხებაზე
+const sound=document.getElementById("sound");let on=true;
+const start=e=>{if(on&&song.paused&&!(e&&e.target.closest("#sound")))song.play().catch(()=>{})};
+const paint=()=>{sound.textContent=on?"🔊":"🔇";sound.setAttribute("aria-pressed",on);sound.setAttribute("aria-label",on?"მუსიკის გამორთვა":"მუსიკის ჩართვა")};
+sound.onclick=()=>{if(on&&song.paused){song.play().catch(()=>{});return}on=!on;on?song.play().catch(()=>{}):song.pause();paint()};
+start();addEventListener("click",start);addEventListener("touchend",start);addEventListener("keydown",start);
+const route=()=>{const n=Math.max(0,pages.findIndex(p=>"#"+p.id===location.hash));show(n);rain(n==pages.length-1);scrollTo(0,0)};
+addEventListener("hashchange",route);route();
+</script>
